@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: aqua-guard-api
+    env: python
+    buildCommand: pip install -r requirements.txt && python backend/model.py
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.10.0
+      - key: SECRET_KEY
+        value: aqua-guard-super-secret-key
