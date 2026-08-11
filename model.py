@@ -54,33 +54,46 @@ def train_model():
     """
     Train Isolation Forest and save the model.
     """
-    print("Step 1: Generating synthetic data...")
-    df = generate_synthetic_data(1000)
+    print("Step 1: Generating synthetic data with enhanced patterns...")
+    df = generate_synthetic_data(2000) # Increased samples for better accuracy
     
     # Isolation Forest initialization
-    # contamination=0.05 means we expect 5% of data to be anomalies
-    model = IsolationForest(n_estimators=100, contamination=0.05, random_state=42)
+    model = IsolationForest(n_estimators=200, contamination=0.05, random_state=42)
     
-    print("Step 2: Training Isolation Forest algorithm...")
+    print("Step 2: Training Advanced Isolation Forest algorithm...")
     model.fit(df)
     
     # Save model
     model_filename = 'model.pkl'
     joblib.dump(model, model_filename)
-    print(f"Step 3: Model successfully saved as {model_filename}")
+    print(f"Step 3: Advanced Model successfully saved as {model_filename}")
     
-    # Test prediction
-    test_data = [[85.5, 12.0, 28.5]] # High flow, low pressure, high temp (Likely leak)
+    # Test prediction with scoring
+    test_data = [[85.5, 12.0, 28.5]]
     prediction = model.predict(test_data)
-    # Isolation Forest returns -1 for anomalies, 1 for normal
-    status = "Leakage Detected (Anomaly)" if prediction[0] == -1 else "Normal Operations"
-    print(f"\nTest Prediction for {test_data}:")
-    print(f"Result: {status}")
+    score = model.decision_function(test_data)
+    
+    # Convert score to a 0-100 risk percentage
+    # Isolation Forest score is usually between -0.5 and 0.5
+    # Lower is more anomalous
+    risk_percentage = round(min(100, max(0, (0.5 - score[0]) * 100)), 2)
+    
+    status = "Leakage Detected" if prediction[0] == -1 else "Normal Operations"
+    print(f"\nTest Prediction: {status}")
+    print(f"Risk Score: {risk_percentage}%")
+
+def categorize_anomaly(flow, pressure, temp):
+    """
+    Rule-based categorization for advanced tracking.
+    """
+    if flow > 80 and pressure < 20:
+        return "Critical Burst"
+    elif flow > 50 and pressure < 40:
+        return "Micro-Leak"
+    elif temp > 40:
+        return "System Overheating"
+    return "Normal"
 
 if __name__ == "__main__":
-    print("=== Water Leakage Detection System (ML Trainer) ===")
+    print("=== AquaGuard Ultra-Advanced ML Trainer ===")
     train_model()
-    print("\nRun Instructions:")
-    print("1. Ensure 'scikit-learn', 'pandas', 'numpy', and 'joblib' are installed.")
-    print("2. Execute: python model.py")
-    print("3. The 'model.pkl' will be generated in the current directory.")
