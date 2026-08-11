@@ -53,7 +53,7 @@ python app.py
 
 ### 4. Access the Dashboard
 Open your browser and go to:
-**[http://127.0.0.1:5000](http://127.0.0.1:5000)**
+** [http://localhost:5173 ](https://aquaguard-api-sujith.loca.lt)(**
 
 **Default Credentials:**
 - **Username:** `admin`
